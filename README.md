@@ -11,7 +11,7 @@ El teléfono necesita abrir una página web por https. Usa GitHub Pages:
 1. En GitHub crea un repositorio **público** llamado exactamente `slides-control-remoto`.
 2. *Add file → Upload files* y sube los 3 archivos de la carpeta `telefono/` (`index.html`, `mqtt-lite.js`, `.nojekyll` si tu sistema lo muestra; es opcional). Commit.
 3. *Settings → Pages → Build and deployment → Source: Deploy from a branch → Branch: `main` / `(root)` → Save*.
-4. En 1–2 min queda en `https://fernandogorgoso.github.io/slides-control-remoto/` (ya es la URL por defecto de la extensión).
+4. En 1–2 min queda en `https://github/slides-control-remoto/` (ya es la URL por defecto de la extensión).
    Si usas otro nombre u otro hosting, pega la URL en la ventana del QR → *Avanzado → URL de la página del teléfono → Guardar*.
 
 La página no contiene datos tuyos: las notas viajan cifradas (AES‑GCM) y la llave sólo va en el QR, después del `#`, que el navegador nunca envía a ningún servidor.
