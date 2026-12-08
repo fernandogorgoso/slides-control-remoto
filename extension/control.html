@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>Control remoto · Slides</title>
+<style>
+  :root{--bg:#0f1115;--fg:#e8eaed;--mut:#9aa0a6;--ok:#34a853;--warn:#fbbc04;--err:#ea4335;--acc:#8ab4f8}
+  *{box-sizing:border-box} body{margin:0;font:14px/1.4 system-ui,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--fg);padding:16px}
+  h1{font-size:15px;margin:0 0 4px} .mut{color:var(--mut);font-size:12px}
+  #qr{background:#fff;border-radius:12px;padding:12px;margin:12px auto;width:fit-content;min-height:100px}
+  #qr img,#qr canvas{display:block;width:260px;height:260px;image-rendering:pixelated}
+  .row{display:flex;gap:8px;align-items:center;margin:6px 0}
+  .dot{width:10px;height:10px;border-radius:50%;background:var(--mut);flex:none}
+  .dot.ok{background:var(--ok)} .dot.warn{background:var(--warn)} .dot.err{background:var(--err)}
+  button{background:#2a2f3a;color:var(--fg);border:1px solid #3c4250;border-radius:8px;padding:6px 10px;cursor:pointer;font:inherit}
+  button:hover{border-color:var(--acc)} input{width:100%;background:#1b1f27;color:var(--fg);border:1px solid #3c4250;border-radius:6px;padding:6px;font:12px monospace}
+  details{margin-top:10px} code{font-size:11px;word-break:break-all;color:var(--acc)}
+  .big{font-size:13px}
+</style></head>
+<body>
+  <h1>Control remoto móvil · Google Slides</h1>
+  <div class="mut" id="pres">—</div>
+  <div id="qr"></div>
+  <div class="row"><span class="dot" id="dRelay"></span><span id="sRelay">Conectando al relé…</span></div>
+  <div class="row"><span class="dot" id="dSlides"></span><span id="sSlides">Esperando a Google Slides…</span></div>
+  <div class="row"><span class="dot" id="dPhone"></span><span id="sPhone">Teléfono sin conectar</span></div>
+  <div class="row big"><button id="btnNew">Nuevo QR (nueva sesión)</button><button id="btnCopy">Copiar enlace</button></div>
+  <p class="mut">Deja esta ventana abierta (puedes minimizarla) mientras presentas. Escanea el QR con la cámara del teléfono.</p>
+  <details><summary class="mut">Avanzado</summary>
+    <p class="mut">URL de la página del teléfono:</p>
+    <input id="phoneUrl">
+    <div class="row"><button id="btnSave">Guardar URL</button></div>
+    <p class="mut">Enlace actual:<br><code id="link"></code></p>
+  </details>
+<script src="lib/qrcode.js"></script>
+<script src="lib/mqtt-lite.js"></script>
+<script src="control.js"></script>
+</body></html>
